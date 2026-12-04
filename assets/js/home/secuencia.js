@@ -1,4 +1,4 @@
-// Scroll-scrubbed Blender renders for scenes 1 (cupping), 2 (grinders), 3 (drying beds), 4 (brewing methods) and 6 (varieties, defects, regions).
+// Scroll-scrubbed Blender renders for all six home scenes.
 // A scene is a list of segments; each segment is its own muted H.264 video (keyframe every 12 frames,
 // no B-frames) laid over the WebGL canvas, so one segment can be re-rendered and re-encoded alone
 // (see beantage-work/blender/escena-2-web/README.md). The scene scroll progress picks the segment and
@@ -23,6 +23,15 @@ const SCENES = {
     { id: 'seg5-molienda-reservado', frames: 12 },
   ] },
   2: { base: '/assets/video/escena-3-procesos', segs: [{ id: 'camas', frames: 48 }] },
+  // history: 17 framed vignettes on a long table, camera travels the timeline (beantage-work/blender/escena-5-mesa-web/README.md)
+  4: { base: '/assets/video/escena-5-historia', segs: [
+    { id: 'seg1-origenes', frames: 36 },
+    { id: 'seg2-ruta-oriente', frames: 24 },
+    { id: 'seg3-cafes-europa', frames: 36 },
+    { id: 'seg4-colonias', frames: 36 },
+    { id: 'seg5-brasil', frames: 30 },
+    { id: 'seg6-colombia', frames: 36 },
+  ] },
   // varieties, defects and regions: branch, defect beans, Copernicus relief (beantage-work/blender/escena-6-web/README.md)
   5: { base: '/assets/video/escena-6-colombia', segs: [
     { id: 'seg1-mata', frames: 36 },

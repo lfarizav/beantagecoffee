@@ -57,73 +57,11 @@ function materials() {
 }
 
 
-// Coffee shrub: a stem with instanced glossy leaves in pairs and cherries near the branches.
-const LEAF = (() => { const g = new THREE.SphereGeometry(1, 10, 6); g.scale(0.16, 0.018, 0.065); g.translate(0.15, 0, 0); return g; })();
-const CHERRY = new THREE.SphereGeometry(0.045, 10, 8);
-function leafyShrub(M, h = 1.4, seed = 1, cherries = 16) {
-  const s = new THREE.Group(); const r = P.rng(seed);
-  s.add(mesh(new THREE.CylinderGeometry(0.025, 0.045, h, 8), M.wood, { p: [0, h / 2, 0] }));
-  const n = Math.round(110 * h);
-  const leafMat = new THREE.MeshPhysicalMaterial({ roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
-  const leaves = P.scatter(LEAF, leafMat, n, (i) => {
-    const u = 0.12 + (i / n) * 0.88, y = u * h, reach = (1 - u * 0.75) * h * 0.38;
-    const a = r() * 6.283, d = reach * (0.35 + r() * 0.65);
-    return { x: Math.cos(a) * d, y: y + (r() - 0.5) * 0.06, z: Math.sin(a) * d, rx: (r() - 0.5) * 0.6, ry: -a + (r() - 0.5) * 0.8, rz: -0.25 - r() * 0.35, s: 0.8 + r() * 0.6 };
-  }, ['#2f4a2b', '#3f5b3a', '#355231', '#4b6a40'], seed + 3);
-  s.add(leaves);
-  if (cherries) s.add(P.scatter(CHERRY, new THREE.MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.9 }), cherries, () => {
-    const u = 0.25 + r() * 0.6, reach = (1 - u * 0.75) * h * 0.22, a = r() * 6.283;
-    return { x: Math.cos(a) * reach, y: u * h, z: Math.sin(a) * reach, s: 0.9 + r() * 0.4 };
-  }, ['#a8322a', '#b8352b', '#8f2620', '#c4492e', '#7e9a3c'], seed + 5));
-  return s;
-}
-
-/* ---------- Scenes 1 to 4 and 6: pre-rendered Blender sequences ----------
-   Cupping (scene 1), grinders (scene 2), drying beds (scene 3), brewing methods (scene 4) and varieties, defects and regions (scene 6) are Cycles renders scrubbed by scroll in an overlay
+/* ---------- Scenes 1 to 6: pre-rendered Blender sequences ----------
+   Cupping (scene 1), grinders (scene 2), drying beds (scene 3), brewing methods (scene 4), history timeline (scene 5) and varieties, defects and regions (scene 6) are Cycles renders scrubbed by scroll in an overlay
    (secuencia.js). The 3D world keeps an empty slot so scene indices and spacing stay the same. */
 function sceneVideo() {
   return { group: new THREE.Group(), rig: () => ({ pos: V(0, 4, 10), tgt: V(0, 1, 0) }), anchors: [], update() {}, video: true };
-}
-
-/* ---------- Scene 5: history timeline ---------- */
-function sceneHistoria(M) {
-  const g = new THREE.Group();
-  const STEP = 3.2, N = 10;
-  const L = STEP * (N - 1) + 8;
-  g.add(mesh(new THREE.BoxGeometry(L, 0.16, 1.3), M.wood, { p: [L / 2 - 4, 0.08, 0] }));
-  g.add(mesh(new THREE.BoxGeometry(L, 0.02, 0.05), M.brass, { p: [L / 2 - 4, 0.17, 0.5] }));
-  const props = [];
-  const shrub = (h = 1.4, berries = 18, seed = 1) => leafyShrub(M, h, seed, berries);
-  const book = () => { const b = new THREE.Group(); b.add(mesh(new THREE.BoxGeometry(0.9, 0.06, 0.66), M.leather, { p: [0, 0.03, 0] })); b.add(mesh(new THREE.BoxGeometry(0.86, 0.16, 0.62), M.paper, { p: [0.01, 0.14, 0] })); b.add(mesh(new THREE.BoxGeometry(0.9, 0.05, 0.66), M.leather, { p: [0, 0.245, 0] })); b.rotation.y = 0.3; return b; };
-  const sack = (mat) => mesh(P.lathe([[0, 0], [0.42, 0], [0.5, 0.15], [0.52, 0.6], [0.42, 0.95], [0.22, 1.05], [0.26, 1.18], [0, 1.2]], 18), mat || M.burlap, { s: [1, 1, 0.75] });
-  const cupSaucer = () => { const c = new THREE.Group(); c.add(mesh(new THREE.CylinderGeometry(0.34, 0.26, 0.04, 40), M.ceramic)); c.add(mesh(P.lathe([[0, 0], [0.12, 0], [0.18, 0.08], [0.2, 0.26], [0.18, 0.26], [0.16, 0.1], [0, 0.08]]), M.ceramic, { p: [0, 0.02, 0] })); return c; };
-  const potted = () => { const p = new THREE.Group(); p.add(mesh(P.lathe([[0, 0], [0.22, 0], [0.3, 0.4], [0.32, 0.44], [0, 0.4]]), M.terracotta)); p.add(mesh(new THREE.CylinderGeometry(0.015, 0.02, 0.9, 6), M.wood, { p: [0, 0.85, 0] })); for (let i = 0; i < 5; i++) p.add(mesh(new THREE.SphereGeometry(0.12, 10, 8), M.hoja, { p: [Math.sin(i * 2.4) * 0.14, 0.6 + i * 0.13, Math.cos(i * 2.4) * 0.1], s: [1, 0.25, 0.55], r: [0, i, 0.4] })); return p; };
-  const table = () => { const t = new THREE.Group(); t.add(mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.05, 48), M.marble, { p: [0, 0.8, 0] })); t.add(mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.8, 12), M.blackSteel, { p: [0, 0.4, 0] })); t.add(mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.04, 32), M.blackSteel, { p: [0, 0.02, 0] })); const c = cupSaucer(); c.position.y = 0.83; t.add(c); return t; };
-  const uncertain = () => {
-    const u = new THREE.Group();
-    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.03, 0.05), M.brass, 16); const d = new THREE.Object3D();
-    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; d.position.set(Math.cos(a) * 0.55, 0.02, Math.sin(a) * 0.55); d.rotation.set(0, -a + Math.PI / 2, 0); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
-    u.add(im);
-    u.add(mesh(P.beanGeometry(), new THREE.MeshStandardMaterial({ color: '#8e9a6a', roughness: 0.6 }), { p: [0, 0.06, 0], s: 0.22, r: [Math.PI / 2, 0, 0.4] }));
-    return u;
-  };
-  const builders = [() => shrub(1.6, 22, 3), book, () => sack(), cupSaucer, table, potted, () => shrub(1.0, 12, 8), uncertain, () => sack(), () => shrub(0.8, 0, 13)];
-  for (let i = 0; i < N; i++) {
-    const x = i * STEP;
-    g.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 32), i === 7 ? M.steelDark : M.brass, { p: [x, 0.19, 0.25] }));
-    const pr = builders[i](); pr.position.set(x, 0.16, -0.25); pr.scale.setScalar(1.3); g.add(pr); props.push(pr);
-  }
-  const rig = (t) => {
-    const u = clamp(t / 0.84);
-    const x = -2 + u * (STEP * (N - 1) + 1);
-    return { pos: V(x + 0.6, 2.6, 6.4), tgt: V(x + 2.2, 0.9, 0) };
-  };
-  return {
-    group: g,
-    rig,
-    anchors: Array.from({ length: N }, (_, i) => ({ key: 'h' + i, pos: V(i * STEP, i === 4 ? 2.2 : i === 0 ? 2.9 : 1.9, -0.25), range: [0, 1], maxDist: 17 })),
-    update(t, time) { props[0].rotation.y = Math.sin(time * 0.4) * 0.05; },
-  };
 }
 
 export function createWorld(canvas, pinEls, opts = {}) {
@@ -156,10 +94,9 @@ export function createWorld(canvas, pinEls, opts = {}) {
   ground.rotation.x = -Math.PI / 2; ground.position.set(200, -0.6, 0); ground.receiveShadow = true; scene.add(ground);
 
   const M = materials();
-  const beanGeo = P.beanGeometry(18, 12);
-  const builders = [sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneHistoria, sceneVideo];
+  const builders = [sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneVideo];
   const scenes = builders.map((b, i) => {
-    const s = b(M, beanGeo);
+    const s = b(M);
     s.group.position.set(i * SPACING, i === 2 || i === 4 || i === 5 ? -0.6 : 0, 0);
     s.group.visible = i === 0;
     scene.add(s.group);

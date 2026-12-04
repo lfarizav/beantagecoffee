@@ -193,42 +193,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
     <p class="wrap portada__intro">Six scenes from the book, from the cupping table to the mountains of Colombia. Scroll slowly: each one builds itself as you go.</p>
   </section>
 
-  <!-- Static fallback images (assets/models/fallback/*.webp) are AI-generated illustrations from the book
-       "Café de especialidad: de la semilla a la taza" (images/chapter-NN/fig-0N.png), resized to WebP.
-       Scenes 5 and 6 are procedural three.js models lit by RoomEnvironment. Scenes 1 to 4 are Blender Cycles renders
-       (cupping table; Comandante C40 and Pietro grinders; washed, honey and natural drying beds; eight brewing methods) scrubbed by scroll
-       from assets/video/; their fallback images are frames of the same renders. -->
+  <!-- All six scenes are Blender Cycles renders
+       (cupping table; Comandante C40 and Pietro grinders; washed, honey and natural drying beds; eight brewing methods;
+       17 history vignettes framed on a long table; coffee branch, defect beans and a Colombia relief) scrubbed by scroll
+       from assets/video/; their fallback images (assets/models/fallback/*.webp) are frames of the same renders. -->
   <section class="escenas" aria-label="Six scenes from the book">
     <div class="escenario" aria-hidden="true">
       <canvas id="lienzo"></canvas>
-      <div class="pines">
-      <span class="pin pin--fecha" data-pin="h0"><b>Around 800</b> The Kaldi legend</span>
-      <span class="pin pin--fecha" data-pin="h1"><b>865 to 925</b> Rhazes, first medical mention</span>
-      <span class="pin pin--fecha" data-pin="h2"><b>1536</b> The Ottoman Empire occupies Yemen</span>
-      <span class="pin pin--fecha" data-pin="h3"><b>1683</b> Venice&#x27;s first &quot;caffè&quot;</span>
-      <span class="pin pin--fecha" data-pin="h4"><b>1686</b> Café Procope, Paris</span>
-      <span class="pin pin--fecha" data-pin="h5"><b>1723</b> Cutting to Martinique</span>
-      <span class="pin pin--fecha" data-pin="h6"><b>1727</b> Brazil</span>
-      <span class="pin pin--fecha" data-pin="h7"><b>Colombia</b> No single verified date</span>
-      <span class="pin pin--fecha" data-pin="h8"><b>1927</b> Coffee Growers Federation</span>
-      <span class="pin pin--fecha" data-pin="h9"><b>1938</b> Cenicafé</span>
-      <span class="pin" data-pin="narino">Nariño</span>
-      <span class="pin" data-pin="cauca">Cauca</span>
-      <span class="pin" data-pin="huila">Huila</span>
-      <span class="pin" data-pin="antioquia">Antioquia</span>
-      <span class="pin" data-pin="santander">Santander</span>
-      <span class="pin" data-pin="sierra">Sierra Nevada</span>
-      <span class="pin pin--small" data-pin="negro">Black</span>
-      <span class="pin pin--small" data-pin="vinagre">Sour</span>
-      <span class="pin pin--small" data-pin="brocado">Borer damage</span>
-      <span class="pin pin--small" data-pin="partido">Broken</span>
-      <span class="pin pin--small" data-pin="inmaduro">Immature</span>
-      <span class="pin pin--small" data-pin="sintrillar">Unhulled</span>
-      <span class="pin" data-pin="roya">Rust on the leaf</span>
-      <span class="pin" data-pin="cenicafe">Cenicafé 1: short</span>
-      <span class="pin" data-pin="castillo">Castillo: medium</span>
-      <span class="pin" data-pin="geisha">Geisha: tall</span>
-      </div>
+      <div class="pines"></div>
     </div>
     <article class="escena" id="cata" data-escena="0" aria-labelledby="t-cata">
       <div class="escena__texto">
@@ -348,8 +320,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
         </div>
       </div>
       <figure class="escena__respaldo">
-        <img src="/assets/models/fallback/escena-5-historia.webp?v=20261108c" alt="Illustrated route of coffee from Ethiopia to Paris, 6th to 18th century" loading="lazy" decoding="async" width="1200">
-        <figcaption>Illustration from the book</figcaption>
+        <img src="/assets/models/fallback/escena-5-historia.webp?v=20261204b" alt="Long wooden table with seventeen framed vignettes of coffee history, from Kaldi to the Colombian Coffee Federation, each with its brass plate" loading="lazy" decoding="async" width="1600" height="900">
+        <figcaption>3D render: the history of coffee in seventeen vignettes</figcaption>
       </figure>
     </article>
     <article class="escena" id="colombia" data-escena="5" aria-labelledby="t-colombia">
@@ -430,6 +402,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
     <p class="site-footer__fine">Beantage Specialty Coffee Roasters, Bogotá, Colombia.</p>
   </div>
 </footer>
-<script type="module" src="/assets/js/home/home.js?v=20261204a"></script>
+<script type="module" src="/assets/js/home/home.js?v=20261204b"></script>
 </body>
 </html>
