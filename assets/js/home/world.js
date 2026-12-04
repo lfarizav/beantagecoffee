@@ -78,8 +78,8 @@ function leafyShrub(M, h = 1.4, seed = 1, cherries = 16) {
   return s;
 }
 
-/* ---------- Scenes 1 to 4: pre-rendered Blender sequences ----------
-   Cupping (scene 1), grinders (scene 2), drying beds (scene 3) and brewing methods (scene 4) are Cycles renders scrubbed by scroll in an overlay
+/* ---------- Scenes 1 to 4 and 6: pre-rendered Blender sequences ----------
+   Cupping (scene 1), grinders (scene 2), drying beds (scene 3), brewing methods (scene 4) and varieties, defects and regions (scene 6) are Cycles renders scrubbed by scroll in an overlay
    (secuencia.js). The 3D world keeps an empty slot so scene indices and spacing stay the same. */
 function sceneVideo() {
   return { group: new THREE.Group(), rig: () => ({ pos: V(0, 4, 10), tgt: V(0, 1, 0) }), anchors: [], update() {}, video: true };
@@ -126,90 +126,6 @@ function sceneHistoria(M) {
   };
 }
 
-/* ---------- Scene 6: Colombia relief, varieties, defects, diseases ---------- */
-function sceneColombia(M, beanGeo) {
-  const g = new THREE.Group();
-  const K = 0.72, LON0 = -73.6, LAT0 = 4.2;
-  const proj = (lon, lat) => [(lon - LON0) * K, -(lat - LAT0) * K];
-  const shape = new THREE.Shape(P.COLOMBIA.map(([lo, la]) => { const [x, z] = proj(lo, la); return new THREE.Vector2(x, -z); }));
-  const mapGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.32, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.08, bevelSegments: 3 });
-  const clay = new THREE.MeshStandardMaterial({ map: P.speckTexture('#e3d3b7', ['#cdb998', '#efe3cc', '#c2ab86'], 5000, 33, 512), roughness: 0.92 });
-  g.add(mesh(mapGeo, clay, { r: [-Math.PI / 2, 0, 0] }));
-  const TOP = 0.38;
-  // three cordilleras and the Sierra Nevada as faceted peaks
-  const ranges = [
-    [[1.0, -77.6], [1.8, -77.0], [3.5, -76.6], [5.5, -76.15], [7.0, -76.25]],
-    [[1.6, -76.6], [3.0, -76.2], [4.5, -75.4], [6.0, -75.35], [7.7, -75.25]],
-    [[2.0, -76.1], [3.0, -75.3], [4.6, -74.1], [6.0, -72.95], [7.4, -72.5], [8.5, -73.0], [9.6, -72.95]],
-  ];
-  const peaks = [];
-  const r = P.rng(41);
-  ranges.forEach((line, li) => {
-    for (let s = 0; s < line.length - 1; s++) {
-      const [la0, lo0] = line[s], [la1, lo1] = line[s + 1];
-      const steps = Math.ceil(Math.hypot(la1 - la0, lo1 - lo0) / 0.22);
-      for (let k = 0; k < steps; k++) {
-        const u = k / steps;
-        const [x, z] = proj(lo0 + (lo1 - lo0) * u + (r() - 0.5) * 0.35, la0 + (la1 - la0) * u + (r() - 0.5) * 0.35);
-        peaks.push({ x, z, h: 0.35 + r() * 0.45 + (li === 1 ? 0.15 : 0), w: 0.28 + r() * 0.16, snow: false });
-      }
-    }
-  });
-  for (let i = 0; i < 16; i++) { const [x, z] = proj(-73.7 + (r() - 0.5) * 1.0, 10.85 + (r() - 0.5) * 0.6); peaks.push({ x, z, h: 0.7 + r() * 0.6, w: 0.3 + r() * 0.15, snow: i < 5 }); }
-  const peakMat = new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true });
-  const pm = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 6), peakMat, peaks.length);
-  const d = new THREE.Object3D(), c = new THREE.Color();
-  peaks.forEach((p, i) => {
-    d.position.set(p.x, TOP + p.h / 2, p.z); d.scale.set(p.w, p.h, p.w); d.rotation.set(0, r() * 3, 0); d.updateMatrix(); pm.setMatrixAt(i, d.matrix);
-    c.set(p.snow ? '#f1ece2' : p.h > 0.75 ? '#7a6a4c' : '#5f7a4a'); c.offsetHSL(0, 0, (r() - 0.5) * 0.06); pm.setColorAt(i, c);
-  });
-  pm.castShadow = true; pm.receiveShadow = true; g.add(pm);
-  // six regions with a described cup profile in the book
-  const regions = { narino: [-77.3, 1.3], cauca: [-76.7, 2.45], huila: [-75.6, 2.4], antioquia: [-75.6, 6.9], santander: [-73.3, 6.75], sierra: [-73.7, 10.85] };
-  const anchors = [];
-  Object.entries(regions).forEach(([k, [lo, la]]) => {
-    const [x, z] = proj(lo, la);
-    g.add(mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.2, 6), M.blackSteel, { p: [x, TOP + 0.6, z] }));
-    g.add(mesh(new THREE.SphereGeometry(0.11, 18, 14), M.cereza, { p: [x, TOP + 1.22, z] }));
-    anchors.push({ key: k, pos: V(x, TOP + 1.4, z), range: [0, 0.6] });
-  });
-  // defects tray: green coffee with six specimens in front
-  const tray = new THREE.Group(); tray.position.set(8.4, 0, 1.6); g.add(tray);
-  tray.add(mesh(new THREE.BoxGeometry(3.6, 0.12, 2.4), M.woodLight, { p: [0, 0.06, 0] }));
-  tray.add(P.scatter(beanGeo, new THREE.MeshStandardMaterial({ roughness: 0.55 }), 160, (i, rr) => ({ x: (rr() - 0.5) * 3.2, y: 0.17, z: -0.25 - rr() * 0.85, s: 0.16, rx: -Math.PI / 2, ry: 0, rz: rr() * 6.28 }), ['#8e9a6a', '#a3a878', '#7d8a5c', '#9aa070', '#b0ae80'], 140));
-  const spec = [
-    { k: 'negro', col: '#1c1410' }, { k: 'vinagre', col: '#7a4a22' }, { k: 'brocado', col: '#8e9a6a', hole: true },
-    { k: 'partido', col: '#97a070', half: true }, { k: 'inmaduro', col: '#cbc68f' }, { k: 'sintrillar', col: '#d9c69c', big: true },
-  ];
-  spec.forEach((s, i) => {
-    const x = -1.4 + i * 0.56;
-    const b = mesh(beanGeo, new THREE.MeshStandardMaterial({ color: s.col, roughness: s.k === 'negro' ? 0.4 : 0.6 }), { p: [x, 0.2, 0.65], r: [-Math.PI / 2, 0, 0.3], s: [0.3 * (s.half ? 0.55 : 1) * (s.big ? 1.15 : 1), 0.3 * (s.big ? 1.15 : 1), 0.3] });
-    tray.add(b);
-    if (s.hole) tray.add(mesh(new THREE.SphereGeometry(0.03, 10, 8), M.rubber, { p: [x - 0.08, 0.27, 0.62] }));
-    anchors.push({ key: s.k, pos: V(8.4 + x, 0.45, 1.6 + 0.65), range: [0.6, 0.86], small: true });
-  });
-  // coffee leaf with rust
-  const leafShape = new THREE.Shape(); leafShape.moveTo(0, 0); leafShape.quadraticCurveTo(0.7, 0.55, 1.6, 0); leafShape.quadraticCurveTo(0.7, -0.55, 0, 0);
-  const leafGeo = new THREE.ShapeGeometry(leafShape, 16);
-  const uv = leafGeo.attributes.uv, pp = leafGeo.attributes.position;
-  for (let i = 0; i < uv.count; i++) { uv.setXY(i, pp.getX(i) / 1.6, pp.getY(i) / 1.1 + 0.5); pp.setZ(i, Math.sin(pp.getX(i) * 2) * 0.08 - Math.abs(pp.getY(i)) * 0.25); }
-  leafGeo.computeVertexNormals();
-  const leaf = mesh(leafGeo, new THREE.MeshStandardMaterial({ map: P.rustLeafTexture(), roughness: 0.55, side: THREE.DoubleSide }), { p: [6.6, 0.06, -1.3], r: [-Math.PI / 2, 0, 0.5], s: 1.3 });
-  g.add(leaf);
-  anchors.push({ key: 'roya', pos: V(7.6, 0.5, -1.7), range: [0.82, 1] });
-  // three plants at their sizes: Cenicafe 1 low, Castillo medium, Geisha tall
-  [[9.0, 1.0, 'cenicafe'], [10.3, 1.5, 'castillo'], [11.7, 2.2, 'geisha']].forEach(([x, h, k], i) => {
-    const sh = leafyShrub(M, h, 60 + i, 14); sh.position.set(x, 0, -2.4); g.add(sh);
-    anchors.push({ key: k, pos: V(x, h + 0.25, -2.4), range: [0.86, 1] });
-  });
-  return {
-    group: g,
-    rig: keyRig([[0, [0.5, 14.5, 9.5], [0.3, 0, 0.3]], [0.3, [-0.6, 9.5, 8.2], [-0.8, 0.4, -0.6]], [0.58, [-1.6, 6.8, 5.6], [-1.4, 0.4, -2.6]], [0.74, [8.9, 3.2, 5.6], [8.9, 0.2, 1.6]], [0.9, [10.2, 3.6, 4.6], [10.0, 0.8, -1.4]], [1, [10.2, 3.6, 4.6], [10.0, 0.8, -1.4]]]),
-    anchors,
-    update() {},
-  };
-}
-
 export function createWorld(canvas, pinEls, opts = {}) {
   const small = Math.min(innerWidth, innerHeight) < 700;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -241,7 +157,7 @@ export function createWorld(canvas, pinEls, opts = {}) {
 
   const M = materials();
   const beanGeo = P.beanGeometry(18, 12);
-  const builders = [sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneHistoria, sceneColombia];
+  const builders = [sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneHistoria, sceneVideo];
   const scenes = builders.map((b, i) => {
     const s = b(M, beanGeo);
     s.group.position.set(i * SPACING, i === 2 || i === 4 || i === 5 ? -0.6 : 0, 0);
