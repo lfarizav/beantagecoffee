@@ -402,6 +402,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
     <p class="site-footer__fine">Beantage Specialty Coffee Roasters, Bogotá, Colombia.</p>
   </div>
 </footer>
+<script>
+  /* Holiday fireworks: only from 1 December to 6 January (or with ?navidad=1). Nothing is downloaded otherwise. */
+  (function () {
+    var d = new Date(), m = d.getMonth();
+    if (!(m === 11 || (m === 0 && d.getDate() <= 6) || /[?&]navidad=/.test(location.search))) return;
+    window.__fiestas = { tema: "cafe" };
+    var s = document.createElement("script"); s.type = "module"; s.src = "/assets/fiestas/fiestas.js?v=20261221b";
+    document.head.appendChild(s);
+  })();
+</script>
 <script type="module" src="/assets/js/home/home.js?v=20261204b"></script>
 </body>
 </html>
