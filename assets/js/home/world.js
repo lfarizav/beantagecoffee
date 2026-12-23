@@ -1,4 +1,4 @@
-// One renderer, one canvas, six procedural scenes placed side by side.
+// One renderer, one canvas, one empty slot per home scene, placed side by side.
 // The scroll position picks the active scene and drives its camera rig.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -57,9 +57,9 @@ function materials() {
 }
 
 
-/* ---------- Scenes 1 to 6: pre-rendered Blender sequences ----------
-   Cupping (scene 1), grinders (scene 2), drying beds (scene 3), brewing methods (scene 4), history timeline (scene 5) and varieties, defects and regions (scene 6) are Cycles renders scrubbed by scroll in an overlay
-   (secuencia.js). The 3D world keeps an empty slot so scene indices and spacing stay the same. */
+/* ---------- Scenes: pre-rendered Blender sequences ----------
+   Cupping, drying beds, and varieties, defects and regions are Cycles renders scrubbed by scroll in an overlay
+   (secuencia.js). The 3D world keeps an empty slot per scene so indices and spacing stay the same. */
 function sceneVideo() {
   return { group: new THREE.Group(), rig: () => ({ pos: V(0, 4, 10), tgt: V(0, 1, 0) }), anchors: [], update() {}, video: true };
 }
@@ -94,10 +94,11 @@ export function createWorld(canvas, pinEls, opts = {}) {
   ground.rotation.x = -Math.PI / 2; ground.position.set(200, -0.6, 0); ground.receiveShadow = true; scene.add(ground);
 
   const M = materials();
-  const builders = [sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneVideo, sceneVideo];
+  const n = opts.count || 1;
+  const builders = Array.from({ length: n }, () => sceneVideo);
   const scenes = builders.map((b, i) => {
     const s = b(M);
-    s.group.position.set(i * SPACING, i === 2 || i === 4 || i === 5 ? -0.6 : 0, 0);
+    s.group.position.set(i * SPACING, i ? -0.6 : 0, 0);
     s.group.visible = i === 0;
     scene.add(s.group);
     return s;
@@ -122,10 +123,10 @@ export function createWorld(canvas, pinEls, opts = {}) {
   const tmp = new THREE.Vector3();
   let active = 0, opacity = 1;
   function update(p, time) {
-    const i = clamp(Math.floor(p), 0, 5);
-    let t = i === 5 ? clamp(p - 5) : p - i;
+    const i = clamp(Math.floor(p), 0, n - 1);
+    let t = i === n - 1 ? clamp(p - i) : p - i;
     let show = i, tt = t, b = 0;
-    if (i < 5 && t > 0.88) { b = smooth(0.88, 1, t); if (b >= 0.5) { show = i + 1; tt = 0; } }
+    if (i < n - 1 && t > 0.88) { b = smooth(0.88, 1, t); if (b >= 0.5) { show = i + 1; tt = 0; } }
     opacity = 1 - Math.sin(b * Math.PI) * 0.97;
     if (show !== active) { scenes[active].group.visible = false; active = show; }
     scenes[active].group.visible = true;

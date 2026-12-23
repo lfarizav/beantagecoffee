@@ -29,8 +29,9 @@
 <meta name="twitter:image" content="https://beantagecoffee.com/assets/og/og-home-en.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Cellipse%20cx=%2716%27%20cy=%2716%27%20rx=%2710%27%20ry=%2714%27%20fill=%27%23a8322a%27%20transform=%27rotate(25%2016%2016)%27/%3E%3Cpath%20d=%27M12%205c-5%208%207%2014%202%2022%27%20stroke=%27%23f3ece1%27%20stroke-width=%272.2%27%20fill=%27none%27%20stroke-linecap=%27round%27%20transform=%27rotate(25%2016%2016)%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261223a">
-<link rel="stylesheet" href="/assets/reader/reader.css?v=20261108c">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261224c">
+<link rel="stylesheet" href="/assets/reader/reader.css?v=20261224c">
+<link rel="stylesheet" href="/assets/css/home.css?v=20261224c">
 <style>
 .bk-head{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1fr);align-items:center;padding-block:clamp(32px,6vw,72px)}
 @media(min-width:760px){.bk-head{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}}
@@ -46,6 +47,19 @@
 .bk-gift{background:var(--papel-2,#e8dccb);border-radius:var(--radio,14px);padding:clamp(20px,4vw,40px)}
 .bk-gift h2{margin-top:0}
 </style>
+<script>
+/* 3D only with WebGL2 and no reduced-motion request; otherwise the static illustrated panels stay. */
+(function(){var d=document.documentElement,ok=false;try{ok=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!!window.WebGL2RenderingContext&&!!document.createElement('canvas').getContext('webgl2');}catch(e){}d.classList.add(ok?'con-3d':'sin-3d');})();
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
+    "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+  }
+}
+</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Book",
@@ -86,7 +100,7 @@
  ]
 }</script>
 <script src="/assets/js/theme.js?v=20261108c" defer></script>
-<script src="/assets/js/correo.js?v=20261223a" defer></script>
+<script src="/assets/js/correo.js?v=20261224c" defer></script>
 <script src="/assets/js/contador.js?v=20261109e" defer></script>
 </head>
 <body>
@@ -105,7 +119,7 @@
       <a href="/en/" hreflang="en" lang="en" data-lang-link="en" aria-current="true">EN</a>
     </div>
     <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <a class="btn btn--sm" href="mailto:contacto@beantagecoffee.com?subject=Booking%3A%20coffee%20experience%20in%20Bogot%C3%A1&amp;body=Hi%2C%20I%20would%20like%20to%20book%20the%20specialty%20coffee%20experience%20in%20Bogot%C3%A1.">Book now</a>
+    <a class="btn btn--sm" href="mailto:contacto@beantagecoffee.com?subject=Booking%3A%20coffee%20experience%20in%20Bogot%C3%A1&amp;body=Hi%2C%0D%0A%0D%0AI%20would%20like%20to%20book.%0D%0A%0D%0AFormat%20%28private%20cupping%20or%20walking%20tour%29%3A%0D%0APreferred%20date%20and%20time%3A%0D%0AAnother%20possible%20date%3A%0D%0ANumber%20of%20people%3A%0D%0ALanguage%3A%0D%0AIs%20it%20a%20gift%20or%20a%20company%20group%3F%3A%0D%0A%0D%0AThanks.">Book now</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Open menu"><span aria-hidden="true"></span></button>
   </div>
 </header>
@@ -117,9 +131,10 @@ var a=document.querySelectorAll('[data-lang-link]');
 a.forEach(function(x){var t=x.getAttribute('data-lang-link');if(es){x.setAttribute('href',t==='en'?en:es)}});
 document.querySelectorAll('.nav a').forEach(function(x){if(x.getAttribute('href')===p)x.setAttribute('aria-current','page')});})();
 var b=document.querySelector('.nav-toggle'),n=document.getElementById('nav-principal');
-if(b&&n){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('is-open',!o)});
+if(b&&n){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('is-open',!o);if(!o)n.querySelector('a').focus()});
 n.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');n.classList.remove('is-open')}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttribute('aria-expanded','false');n.classList.remove('is-open')}})}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('is-open')){b.setAttribute('aria-expanded','false');n.classList.remove('is-open');b.focus()}})
+document.addEventListener('focusin',function(e){if(n.classList.contains('is-open')&&e.target!==b&&!n.contains(e.target)){b.setAttribute('aria-expanded','false');n.classList.remove('is-open')}})}
 </script>
 
 <main id="contenido">
@@ -128,7 +143,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
   <div>
    <p class="bk-kick">The book</p>
    <h1>Specialty Coffee: From Seed to Cup</h1>
-   <p class="bk-by">History, plant, processing, roasting and cupping of specialty coffee. Author: Luis Felipe Ariza Vesga.</p>
    <p>A book by Luis Felipe Ariza Vesga, roaster and guide at Beantage Specialty Coffee Roasters in Bogotá. Fifteen chapters that follow coffee from the legend of Kaldi to the cup you pour at home.</p>
    <div class="bk-actions">
     <a class="btn" href="#muestra">Read chapter 1 for free</a>
@@ -149,17 +163,100 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
    <p class="bk__hint">Use the arrow keys, the buttons or swipe the page.</p>
   </div>
  </section>
+ </div>
+ <section class="escenas bk-escenas" aria-label="More scenes from the book" data-perezoso>
+    <div class="escenario" aria-hidden="true">
+      <canvas id="lienzo"></canvas>
+      <div class="pines"></div>
+    </div>
+    <article class="escena" id="molinos" data-escena="0" aria-labelledby="t-molinos">
+      <div class="escena__texto">
+        <p class="escena__num" aria-hidden="true">1</p>
+        <p class="escena__pos">1 of 3</p>
+        <h2 id="t-molinos">Two grinders, two ways to cut</h2>
+        <p class="escena__cuerpo">Grinding multiplies the bean&#x27;s surface and decides how even the extraction will be. The conical grinder uses two toothed cones, one fixed and one turning. The flat-burr grinder uses two facing discs. Neither dominates: conical tends toward rounder body, flat toward greater clarity.</p>
+        <p class="sr-only">On screen, two hand grinders, assembled and taken apart: the Comandante C40, with conical burrs, and the Pietro, with 58 mm vertical flat burrs.</p>
+        <div class="planilla">
+          <p class="planilla__cab"><span>From the book</span><span>1/3</span></p>
+          <ol>
+            <li>Conical: one fixed cone, one rotating</li>
+            <li>Flat: two facing discs</li>
+            <li>Conical: rounder body (tendency)</li>
+            <li>Flat: greater clarity (tendency)</li>
+            <li>From a few cm² to several m² of surface</li>
+          </ol>
+        </div>
+      </div>
+      <figure class="escena__respaldo">
+        <img src="/assets/models/fallback/escena-2-molinos.webp?v=20261109b" srcset="/assets/models/fallback/escena-2-molinos-800.webp?v=20261109b 800w, /assets/models/fallback/escena-2-molinos-1200.webp?v=20261109b 1200w, /assets/models/fallback/escena-2-molinos.webp?v=20261109b 1600w" sizes="(min-width:900px) 560px, 92vw" alt="Comandante C40 grinder with a brown glass jar and a black Pietro grinder on a wooden table. The C40 has a conical burr; the Pietro, 58 mm flat burrs set vertically." loading="lazy" decoding="async" width="1600" height="900">
+        <figcaption>3D render: Comandante C40 and Pietro</figcaption>
+      </figure>
+    </article>
+    <article class="escena" id="metodos" data-escena="1" aria-labelledby="t-metodos">
+      <div class="escena__texto">
+        <p class="escena__num" aria-hidden="true">2</p>
+        <p class="escena__pos">2 of 3</p>
+        <h2 id="t-metodos">Eight methods, one extraction</h2>
+        <p class="escena__cuerpo">Water extracts acids first, then sweetness, and bitterness last. That is why the same coffee can taste sour or harsh. The book groups eight methods into three families: immersion (French press, siphon), drip (olleta, V60, Chemex) and pressure (espresso, moka pot, AeroPress).</p>
+        <p class="sr-only">On screen, the brewing methods on a table: the camera travels past them and then moves closer.</p>
+        <div class="planilla">
+          <p class="planilla__cab"><span>From the book</span><span>2/3</span></p>
+          <ol>
+            <li>Espresso: about 9 bar, 90 to 96 °C</li>
+            <li>Espresso: 20 to 30 seconds</li>
+            <li>Espresso patent: Turin, 1884</li>
+            <li>AeroPress: Alan Adler, November 2005</li>
+            <li>Reference ratio: about 55 g per liter</li>
+            <li>V60: light body, very high clarity</li>
+            <li>Chemex: medium body, high sweetness</li>
+          </ol>
+        </div>
+      </div>
+      <figure class="escena__respaldo">
+        <img src="/assets/models/fallback/escena-4-metodos.webp?v=20261109d" srcset="/assets/models/fallback/escena-4-metodos-800.webp?v=20261109d 800w, /assets/models/fallback/escena-4-metodos-1200.webp?v=20261109d 1200w, /assets/models/fallback/escena-4-metodos.webp?v=20261109d 1600w" sizes="(min-width:900px) 560px, 92vw" alt="Eight brewing methods, from the olleta to espresso" loading="lazy" decoding="async" width="1600" height="900">
+        <figcaption>3D render: eight brewing methods</figcaption>
+      </figure>
+    </article>
+    <article class="escena" id="historia" data-escena="2" aria-labelledby="t-historia">
+      <div class="escena__texto">
+        <p class="escena__num" aria-hidden="true">3</p>
+        <p class="escena__pos">3 of 3</p>
+        <h2 id="t-historia">A thousand years of a traveling bean</h2>
+        <p class="escena__cuerpo">Legend says the shepherd Kaldi watched his goats dance around the year 800. The documented story crosses Yemen, Mocha, Venice and the cafés of Paris and London. In 1723 a cutting reached Martinique, in 1727 Brazil, and then Colombia, where the Coffee Growers Federation was founded in 1927.</p>
+        <p class="sr-only">On screen, framed vignettes of coffee history on a long table, each with its year on a brass plate.</p>
+          <p class="escena__nota">When did coffee reach Colombia? The book gives no single date: there are legends and a documentary trail whose oldest text is El Orinoco Ilustrado, by José Gumilla (1730).</p>
+        <div class="planilla">
+          <p class="planilla__cab"><span>From the book</span><span>3/3</span></p>
+          <ol>
+            <li>Around the year 800: the Kaldi legend</li>
+            <li>865 to 925: Rhazes, first medical mention</li>
+            <li>1536: the Ottoman Empire occupies Yemen</li>
+            <li>1683: Venice&#x27;s first &quot;caffè&quot;</li>
+            <li>1686: Café Procope in Paris</li>
+            <li>1723: cutting to Martinique</li>
+            <li>1927: Colombian Coffee Growers Federation founded</li>
+            <li>1938: Cenicafé created</li>
+          </ol>
+        </div>
+      </div>
+      <figure class="escena__respaldo">
+        <img src="/assets/models/fallback/escena-5-historia.webp?v=20261224c" srcset="/assets/models/fallback/escena-5-historia-800.webp?v=20261224c 800w, /assets/models/fallback/escena-5-historia-1200.webp?v=20261224c 1200w, /assets/models/fallback/escena-5-historia.webp?v=20261224c 1600w" sizes="(min-width:900px) 560px, 92vw" alt="Six framed vignettes of coffee history, with plates for the years 800, 865, 1686, 1723, 1727 and 1927: goats in a clearing, a scholar at a table, a café with mirrors, the deck of a ship, a couple with a bouquet and a path through mountains" loading="lazy" decoding="async" width="1600" height="900">
+        <figcaption>3D render: six vignettes from coffee history</figcaption>
+      </figure>
+    </article>
+ </section>
+<div class="bk-wrap">
  <section class="bk-sec">
   <h2>What is inside</h2>
   <div class="bk-toc"><div class="bk-part"><h3>Part 1. Origin and History</h3><ol><li value="1">The Discovery of Coffee: the Legend of Kaldi</li><li value="2">From Arabia to Europe: Coffee Conquers the Old World</li><li value="3">The Americas and Colombia: Glory and Shadows of the Bean</li></ol></div><div class="bk-part"><h3>Part 2. The Plant</h3><ol><li value="4">Coffee Botany: Three Species, One Genus</li><li value="5">Varieties: from Typica to Cenicafé 1</li><li value="6">Terroir, Regions and Pests</li></ol></div><div class="bk-part"><h3>Part 3. From Farm to Green Bean</h3><ol><li value="7">From Seed to Cherry</li><li value="8">Post-Harvest Processing: Pulping, Fermentation and Drying</li><li value="9">Milling, Grading and Green Coffee Defects</li></ol></div><div class="bk-part"><h3>Part 4. From Roast to Cup</h3><ol><li value="10">Roasting: the Chemistry of Flavor</li><li value="11">Grinding: the Cornerstone</li><li value="12">Brewing Methods and the Science of Extraction</li></ol></div><div class="bk-part"><h3>Part 5. The Cupper&#x27;s Palate</h3><ol><li value="13">The Sensory Attributes of Coffee</li><li value="14">Cupping and the Flavor Wheel</li><li value="15">Buying and Enjoying Specialty Coffee</li></ol></div></div>
  </section>
  <section class="bk-sec">
   <div class="bk-gift">
-   <h2>A gift, not a product</h2>
-   <p>The full book is not for sale. It is a gift for guests who book the coffee experience in Bogotá. Chapter 1 is free for everyone, right here.</p>
+   <h2>A gift book</h2>
+   <p>The full book is a gift for guests who book the experience. Chapter 1 is free for everyone.</p>
    <div class="bk-actions">
     <a class="btn" href="/en/experience/">See the experience</a>
-    <a class="btn btn--ghost" href="mailto:contacto@beantagecoffee.com?subject=Booking%3A%20coffee%20experience%20in%20Bogot%C3%A1">Book by email</a>
+    <a class="btn btn--ghost" href="mailto:contacto@beantagecoffee.com?subject=Booking%3A%20coffee%20experience%20in%20Bogot%C3%A1&amp;body=Hi%2C%0D%0A%0D%0AI%20would%20like%20to%20book.%0D%0A%0D%0AFormat%20%28private%20cupping%20or%20walking%20tour%29%3A%0D%0APreferred%20date%20and%20time%3A%0D%0AAnother%20possible%20date%3A%0D%0ANumber%20of%20people%3A%0D%0ALanguage%3A%0D%0AIs%20it%20a%20gift%20or%20a%20company%20group%3F%3A%0D%0A%0D%0AThanks.">Book by email</a>
    </div>
   </div>
  </section>
@@ -170,7 +267,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
     <div class="site-footer__grid">
       <div class="site-footer__brand">
         <b>Beantage</b>
-        <p>Specialty coffee tour and private cupping in Bogotá, Colombia.</p>
+        <p>Specialty coffee, private cupping and a walking tour of three coffee shops in Bogotá, Colombia.</p>
         <ul>
           <li><a href="mailto:contacto@beantagecoffee.com">contacto@beantagecoffee.com</a></li>
         </ul>
@@ -178,7 +275,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
       <div>
         <h2>Pages</h2>
         <ul>
-          <li><a href="/en/">Home</a></li>
           <li><a href="/en/experience/">The experience</a></li>
           <li><a href="/en/book/">The book</a></li>
           <li><a href="/en/faq/">FAQ</a></li>
@@ -204,6 +300,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttrib
   </div>
 </footer>
 
-<script type="module" src="/assets/reader/reader.js?v=20261108c"></script>
+<script type="module" src="/assets/js/home/home.js?v=20261224c"></script>
+<script type="module" src="/assets/reader/reader.js?v=20261224a"></script>
 </body>
 </html>

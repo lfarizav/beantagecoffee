@@ -1,30 +1,31 @@
-// Scroll-scrubbed Blender renders for all six home scenes.
+// Scroll-scrubbed Blender renders for the six scenes (home and book page).
 // A scene is a list of segments; each segment is its own muted H.264 video (keyframe every 12 frames,
 // no B-frames) laid over the WebGL canvas, so one segment can be re-rendered and re-encoded alone
 // (see beantage-work/blender/escena-2-web/README.md). The scene scroll progress picks the segment and
 // sets video.currentTime. Videos are requested only when the article is about one screen away, and a
 // WebP poster shows until the first one can play.
 // frames = number of rendered frames in the segment (24 fps); update it if a segment changes length.
+// Keyed by the id of the article that shows it: the home holds three, the book page the other three.
 const SCENES = {
   // cupping: camera push, then the spoon breaks the crust (beantage-work/blender/escena-1-web/README.md)
-  0: { base: '/assets/video/escena-1-cata', segs: [
+  cata: { base: '/assets/video/escena-1-cata', segs: [
     { id: 'seg1-acercamiento', frames: 36 },
     { id: 'seg2-romper', frames: 48 },
   ] },
-  3: { base: '/assets/video/escena-4-metodos', segs: [
-    { id: 'seg1-recorrido', frames: 36 },
-    { id: 'seg2-asentar', frames: 36 },
-  ] },
-  1: { base: '/assets/video/escena-2-molinos', segs: [
+  molinos: { base: '/assets/video/escena-2-molinos', segs: [
     { id: 'seg1-orbita', frames: 36 },
     { id: 'seg2-despiece-comandante', frames: 24 },
     { id: 'seg3-despiece-pietro', frames: 24 },
     { id: 'seg4-muelas', frames: 24 },
     { id: 'seg5-molienda-reservado', frames: 12 },
   ] },
-  2: { base: '/assets/video/escena-3-procesos', segs: [{ id: 'camas', frames: 48 }] },
-  // history: 17 framed vignettes on a long table, camera travels the timeline (beantage-work/blender/escena-5-mesa-web/README.md)
-  4: { base: '/assets/video/escena-5-historia', segs: [
+  procesos: { base: '/assets/video/escena-3-procesos', segs: [{ id: 'camas', frames: 48 }] },
+  metodos: { base: '/assets/video/escena-4-metodos', segs: [
+    { id: 'seg1-recorrido', frames: 36 },
+    { id: 'seg2-asentar', frames: 36 },
+  ] },
+  // history: framed vignettes on a long table, camera travels the timeline (beantage-work/blender/escena-5-mesa-web/README.md)
+  historia: { base: '/assets/video/escena-5-historia', segs: [
     { id: 'seg1-origenes', frames: 36 },
     { id: 'seg2-ruta-oriente', frames: 24 },
     { id: 'seg3-cafes-europa', frames: 36 },
@@ -33,7 +34,7 @@ const SCENES = {
     { id: 'seg6-colombia', frames: 36 },
   ] },
   // varieties, defects and regions: branch, defect beans, Copernicus relief (beantage-work/blender/escena-6-web/README.md)
-  5: { base: '/assets/video/escena-6-colombia', segs: [
+  colombia: { base: '/assets/video/escena-6-colombia', segs: [
     { id: 'seg1-mata', frames: 36 },
     { id: 'seg2-defectos', frames: 36 },
     { id: 'seg3-regiones', frames: 36 },
@@ -49,7 +50,9 @@ export function createSequences(stage, articles, v) {
   // the narrow layout shows a short, almost square band: use the square cut there
   const cut = r.width / Math.max(1, r.height) > 1.25 ? 'wide' : 'square';
   const scenes = new Map();
-  for (const [idx, cfg] of Object.entries(SCENES)) {
+  articles.forEach((article, idx) => {
+    const cfg = SCENES[article.id];
+    if (!cfg) return;
     let start = 0;
     const sc = { loaded: false, total: cfg.segs.reduce((n, g) => n + g.frames, 0), segs: [], cur: -1 };
     cfg.segs.forEach((g, k) => {
@@ -67,8 +70,8 @@ export function createSequences(stage, articles, v) {
       sc.segs.push(s);
       start += g.frames;
     });
-    scenes.set(Number(idx), sc);
-  }
+    scenes.set(idx, sc);
+  });
   function load(sc) {
     if (sc.loaded) return;
     sc.loaded = true;
@@ -77,9 +80,9 @@ export function createSequences(stage, articles, v) {
   // lazy load: start fetching when the scene is one screen away
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    const sc = scenes.get(Number(e.target.dataset.escena)); if (sc) load(sc);
+    const sc = scenes.get(articles.indexOf(e.target)); if (sc) load(sc);
   }), { rootMargin: '100% 0px 100% 0px' });
-  articles.forEach((a) => { if (scenes.has(Number(a.dataset.escena))) io.observe(a); });
+  articles.forEach((a, i) => { if (scenes.has(i)) io.observe(a); });
 
   // keep at most one seek in flight per video; the latest wanted time wins
   function seek(s) {

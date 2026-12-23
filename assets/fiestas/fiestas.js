@@ -2,8 +2,9 @@
    The pages load this file only inside that window (see the small inline gate in each home).
    - The year is computed from the visitor's date: nothing to edit each year.
    - The whole scene is one pure function of time, draw(t), on a 2D canvas. No dependencies.
-   - No sound. Closes itself, or with the button, Escape or a click outside.
-   - prefers-reduced-motion: one still frame, no animation.
+   - No sound. Closes itself after 8 s of real time, or with the button, a click outside,
+     the first scroll or the first key.
+   - prefers-reduced-motion: one still frame for 5 s, no animation.
    - ?navidad=1 shows it on any date; ?navidad=2027-12-20 simulates that date.
    The same file is used by beanters.com (tema "telco") and beantagecoffee.com (tema "cafe"). */
 
@@ -12,7 +13,8 @@ const cfg = window.__fiestas || {};
 const cafe = cfg.tema === "cafe";
 const param = new URLSearchParams(location.search).get("navidad");
 const en = document.documentElement.lang === "en";
-const END = 18;
+const END = 7.7;          // the clock ends the show
+const LIMIT = 7800;       // ms: a timer closes it on slow devices; with the fade it is gone by 8.5 s
 
 const THEME = cafe ? {
   sky: ["#040203", "#0d0607", "#25120f"], ridge: ["#170c0b", "#0f0707"], build: "#060303",
@@ -62,8 +64,8 @@ function showShells(asp) {
   const small = (x, y, at, tint, colors) => ({ x, y: wide ? y : y < .31 ? .26 : .75, at, r: wide ? side : Math.min(side, .15), tint, stars: 170, pistils: 3, crackle: 7, willow: 0, glitter: 40, colors });
   return [
     { x: .5, y: .43, at: 1.5, r: big, big: true, tint: GOLD, stars: 400, pistils: 14, crackle: 74, willow: 125, glitter: 520, colors: TINT.in },
-    small(L, .33, 8.6, TINT.a, [TINT.b]), small(R, .29, 9.8, TINT.b, TINT.in), small(L + .03, .27, 11.3, TINT.b, TINT.in),
-    small(R - .02, .35, 12.4, TINT.a, [TINT.b]), small(L - .02, .36, 13.7, TINT.in[4], [TINT.b]),
+    small(L, .33, 4.3, TINT.a, [TINT.b]), small(R, .29, 4.9, TINT.b, TINT.in),
+    small(L + .03, .27, 5.6, TINT.b, TINT.in), small(R - .02, .35, 6.3, TINT.a, [TINT.b]),
   ];
 }
 
@@ -71,17 +73,13 @@ function showShells(asp) {
    x in card widths, y and r in sky heights, at = burst time in seconds.
    Bursts are at least 0.45 s apart, so there are never more than three flashes a second. */
 const SHELLS = [
-  { at: 1.7, x: .50, y: .40, r: .52, n: 150, c: 0, kind: "flower" },
-  { at: 3.0, x: .24, y: .34, r: .34, n: 90, c: 1, kind: "flower" },
-  { at: 3.6, x: .76, y: .30, r: .36, n: 90, c: 2, kind: "flower" },
-  { at: 4.9, x: .38, y: .28, r: .44, n: 90, c: 1, kind: "willow" },
-  { at: 5.5, x: .66, y: .32, r: .40, n: 80, c: 4, kind: "willow" },
-  { at: 9.6, x: .12, y: .34, r: .30, n: 80, c: 0, kind: "flower" },
-  { at: 10.4, x: .89, y: .30, r: .30, n: 80, c: 1, kind: "flower" },
-  { at: 11.6, x: .14, y: .24, r: .32, n: 70, c: 2, kind: "willow" },
-  { at: 12.3, x: .86, y: .38, r: .32, n: 80, c: 3, kind: "flower" },
-  { at: 13.4, x: .10, y: .40, r: .30, n: 80, c: 4, kind: "flower" },
-  { at: 14.1, x: .90, y: .26, r: .34, n: 70, c: 1, kind: "willow" },
+  { at: 1.5, x: .50, y: .40, r: .52, n: 150, c: 0, kind: "flower" },
+  { at: 2.2, x: .24, y: .34, r: .34, n: 90, c: 1, kind: "flower" },
+  { at: 2.8, x: .76, y: .30, r: .36, n: 90, c: 2, kind: "flower" },
+  { at: 4.3, x: .14, y: .28, r: .34, n: 90, c: 1, kind: "willow" },
+  { at: 4.9, x: .86, y: .32, r: .34, n: 80, c: 4, kind: "willow" },
+  { at: 5.6, x: .12, y: .34, r: .30, n: 80, c: 0, kind: "flower" },
+  { at: 6.3, x: .89, y: .30, r: .30, n: 80, c: 1, kind: "flower" },
 ].map((s, i) => {
   const r = rng(101 + i * 37), p = [];
   for (let k = 0; k < s.n; k++) {
@@ -91,7 +89,7 @@ const SHELLS = [
   }
   return { ...s, p };
 });
-const YEAR_AT = 7.4, YEAR_GPU = 6.3, YEAR_OUT = 16.4;
+const YEAR_AT = 3.6, YEAR_GPU = 3.5, YEAR_OUT = 7;
 
 /* ---------- scene ---------- */
 function makeScene(canvas, words, sparks) {
@@ -353,7 +351,7 @@ function makeScene(canvas, words, sparks) {
     fuse(t, YEAR_AT, cx, cy, THEME.year);
     const age = t - YEAR_AT;
     if (age < 0) return;
-    const out = clamp((t - 16.4) / 1.4);
+    const out = clamp((t - YEAR_OUT) / 1.4);
     glow(cx, cy, S * .7, THEME.year, .26 * Math.exp(-age * 2.4) + .1 * smooth(age / 1.5) * (1 - out));
     for (const pass of [0, 1]) {
       sx.fillStyle = pass ? "#ffffff" : THEME.year;
@@ -445,39 +443,51 @@ async function show() {
   close.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg>';
   card.append(canvas, text, close);
   const dim = document.createElement("div"); dim.className = "fst-dim"; dim.setAttribute("aria-hidden", "true");
+  const opener = document.activeElement;
   document.body.append(dim, card);
   try { await Promise.race([document.fonts.load(`700 80px ${THEME.font}`, words.year), new Promise((r) => setTimeout(r, 700))]); } catch (e) {}
 
   let sparks = null;
   try { sparks = (await import("./sparks.js?v=20261221b")).createSparks(); } catch (e) { sparks = null; }
   const scene = makeScene(canvas, words, sparks);
-  let t = still ? 10.4 : 0, slow = 0, frames = 0, last = 0, raf = 0, held = false, done = false, timer = 0;
+  let t = still ? 6.4 : 0, slow = 0, frames = 0, last = 0, raf = 0, held = false, done = false, timer = 0, start = 0, softened = false;
   const render = () => scene.draw(t);
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
-    if (!held) t += dt;
-    /* slow device: after a second of heavy frames, draw the sparks at a lower resolution, once */
-    if (sparks && ++frames <= 60) { slow += dt; if (frames === 60 && slow > 2) scene.soften(); }
+    const dt = last ? (now - last) / 1000 : 0; last = now;
+    /* real time, not frame time: a slow device sees fewer frames, not a longer show */
+    if (!held) t = (performance.now() - start) / 1000;
+    /* slow device: after a second or so of heavy frames, draw the sparks at a lower resolution, once */
+    if (sparks && !softened) { slow += dt; if (++frames >= 8 && slow > 1 && slow / frames > .033) { softened = true; scene.soften(); } }
     text.classList.toggle("is-on", t > YEAR_GPU + .2);
     render();
     if (t >= END) finish();
   };
   function finish() {
     if (done) return; done = true;
-    clearTimeout(timer); removeEventListener("resize", resize); document.removeEventListener("keydown", key);
+    clearTimeout(timer); removeEventListener("resize", resize); document.removeEventListener("keydown", finish);
+    for (const e of SCROLL) removeEventListener(e, finish);
+    cancelAnimationFrame(raf); /* no more heavy frames while it fades */
+    if (card.contains(document.activeElement)) { /* give the focus back, without scrolling */
+      document.activeElement.blur(); if (opener && opener !== document.body) opener.focus({ preventScroll: true });
+    }
     card.classList.remove("is-on"); dim.classList.remove("is-on");
-    setTimeout(() => { cancelAnimationFrame(raf); if (sparks) sparks.free(); card.remove(); dim.remove(); style.remove(); over(); }, still ? 0 : 700);
+    setTimeout(() => { if (sparks) sparks.free(); card.remove(); dim.remove(); style.remove(); over(); }, still ? 0 : 600);
   }
   const resize = () => { scene.layout(); render(); };
-  const key = (e) => { if (e.key === "Escape") finish(); };
-  close.addEventListener("click", finish); dim.addEventListener("click", finish); addEventListener("resize", resize); document.addEventListener("keydown", key);
+  /* The visitor moves on: the first scroll or key closes the card. */
+  const SCROLL = ["wheel", "touchmove", "scroll"];
+  close.addEventListener("click", finish); dim.addEventListener("click", finish); addEventListener("resize", resize); document.addEventListener("keydown", finish);
+  for (const e of SCROLL) addEventListener(e, finish, { passive: true });
   scene.layout(); render();
   requestAnimationFrame(() => { card.classList.add("is-on"); dim.classList.add("is-on"); });
   if (still) text.classList.add("is-on");
-  if (still) timer = setTimeout(finish, 10000); else raf = requestAnimationFrame(frame);
-  /* Test hook: freeze the clock on a moment for screenshots. */
-  window.__fiestasCard = { finish, time: () => t, hold: (v) => { t = v; held = true; render(); }, resume: () => { held = false; } };
+  close.focus({ preventScroll: true }); /* keyboard and screen readers meet the way out first */
+  start = performance.now();
+  timer = setTimeout(finish, still ? 5000 : LIMIT);
+  if (!still) raf = requestAnimationFrame(frame);
+  /* Test hook: freeze the clock on a moment for screenshots (the 8 s timer is dropped). */
+  window.__fiestasCard = { finish, time: () => t, hold: (v) => { clearTimeout(timer); t = v; held = true; render(); }, resume: () => { start = performance.now() - t * 1000; held = false; } };
 }
 
 /* It is the first thing the visitor sees. The robot of beanters.com waits for this signal. */

@@ -30,6 +30,7 @@ if (root) {
 
   if (reduce) {
     root.classList.add("is-scroll");
+    stage.tabIndex = 0; stage.setAttribute("role", "group"); stage.setAttribute("aria-label", root.closest("section").getAttribute("aria-label"));
     for (let i = 1; i <= n; i++) stage.appendChild(mk(i));
     count.textContent = "";
     root.querySelectorAll(".bk__btn").forEach((b) => (b.hidden = true));

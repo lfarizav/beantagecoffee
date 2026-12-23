@@ -1,7 +1,7 @@
-// Home boot: decides between the WebGL scenes and the static illustrated panels.
+// Scene boot (home and book page): decides between the WebGL scenes and the static illustrated panels.
 // The inline head script sets html.con-3d only when WebGL2 exists and the visitor
 // has not asked for reduced motion. three.js is imported after first paint.
-const V = '20261204b';
+const V = '20261224c';
 const GSAP = 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/';
 const root = document.documentElement;
 
@@ -13,6 +13,20 @@ function loadScript(src) {
     document.head.appendChild(s);
   });
 }
+
+// A link to a scene: the browser aims before the web fonts arrive and text reflows,
+// so align once more after load, unless the visitor has already started to move.
+function alignHash() {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (!target || !target.matches('.escena')) return;
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  const jump = () => { if (!moved) target.scrollIntoView({ behavior: 'instant' }); };
+  // two frames so the fonts are requested, wait for them, then once more for a late reflow
+  const align = () => requestAnimationFrame(() => requestAnimationFrame(() => document.fonts.ready.then(() => { jump(); setTimeout(jump, 400); })));
+  if (document.readyState === 'complete') align(); else addEventListener('load', align, { once: true });
+}
+alignHash();
 
 function giveUp(err) {
   root.classList.remove('con-3d');
@@ -35,7 +49,7 @@ async function start() {
     const hdr = document.querySelector('.site-header');
     const setHdr = () => root.style.setProperty('--hdr', (hdr ? hdr.offsetHeight : 0) + 'px');
     setHdr();
-    const world = createWorld(canvas, [...document.querySelectorAll('.pin')], { background: paper() });
+    const world = createWorld(canvas, [...document.querySelectorAll('.pin')], { background: paper(), count: section.querySelectorAll('.escena').length });
     const gsap = window.gsap, ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
 
@@ -60,7 +74,7 @@ async function start() {
           : i === 0 ? r.height - vh * 0.5 : last ? Math.max(1, r.height - vh) : r.height;
         if (i === 0 || r.top <= lead) p = i + Math.min(1, Math.max(0, (lead - r.top) / span));
       }
-      const idx = Math.min(5, Math.floor(p + 0.06));
+      const idx = Math.min(articles.length - 1, Math.floor(p + 0.06));
       articles.forEach((a, i) => a.classList.toggle('es-activa', i === idx));
       return p;
     }
@@ -109,5 +123,12 @@ async function start() {
 
 if (root.classList.contains('con-3d')) {
   const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 200));
-  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  const later = document.querySelector('.escenas[data-perezoso]');
+  if (later) {
+    // book page: nothing is downloaded until the reader gets near the scenes
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '400px 0px' });
+    // observe only after load: before the reader builds its pages the scenes sit near the top
+    const look = () => io.observe(later);
+    if (document.readyState === 'complete') look(); else addEventListener('load', look, { once: true });
+  } else if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 }
