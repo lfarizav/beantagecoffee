@@ -121,3 +121,12 @@ section.block{padding-block:clamp(2rem,6vw,3.5rem)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .site-footer__count{margin-top:1.5rem;color:var(--tinta-2);font:.78rem/1.5 var(--f-mono)}
 .site-footer__count+.site-footer__fine{margin-top:.75rem}
+
+/* Email window (assets/js/correo.js) */
+.correo{width:min(24rem,calc(100vw - 2rem));margin:auto;padding:1.75rem;border:1.5px solid var(--tinta);border-radius:18px;background:var(--papel);color:var(--tinta)}
+.correo[open]{display:flex;flex-direction:column;gap:.75rem}
+.correo::backdrop{background:rgba(20,12,8,.55)}
+.correo__titulo{margin:0;font-size:1.4rem}
+.correo__dir{margin:0 0 .25rem;font-weight:600;overflow-wrap:anywhere;user-select:all}
+.correo__estado{margin:0;min-height:1.4em;text-align:center;font-size:.92rem}
+.correo__cerrar{align-self:center;min-height:40px;padding:.25rem 1rem;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
