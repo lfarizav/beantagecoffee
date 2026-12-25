@@ -4,6 +4,7 @@ Licencias del visor "La boca y los cinco gustos"
    https://creativecommons.org/licenses/by/4.0/  Cambios: piezas simplificadas, remodeladas y ajustadas a la cabeza del visor.
 2. Cabeza: GNM Head, Google LLC, Apache License 2.0. https://github.com/google/GNM  Cambios: persona inventada, malla exportada y simplificada. Texto completo abajo.
 3. Dibujo en 3D: three.js, licencia MIT. Texto completo abajo.
+4. Mujer: forma, piel, pelo, cejas y pestañas de MakeHuman (makehumancommunity.org), CC0 1.0. Cambios: persona inventada, formas mezcladas y ajustadas a la malla GNM.
 
 ==================== three.js ====================
 The MIT License
