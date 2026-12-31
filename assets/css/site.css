@@ -138,3 +138,40 @@ section.block{padding-block:clamp(2rem,6vw,3.5rem)}
 .correo__estado{margin:0;min-height:1.4em;text-align:center;font-size:.92rem}
 .correo__texto{width:100%;box-sizing:border-box;font:400 .85rem/1.4 var(--f-mono);color:inherit;background:var(--papel-2);border:1px solid var(--linea);border-radius:6px;padding:.5rem}
 .correo__cerrar{align-self:center;min-height:44px;padding:.25rem 1rem;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* Tutorials (arte latte, etching): tables, figures, note box. Coffee colours stay the same in both themes. */
+:root{--crema:#9a6233;--espuma:#fbf5ec}
+.tabla{overflow-x:auto;margin:0 0 1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--linea)}
+th{background:var(--papel-2);font-weight:600}
+figure{margin:1.5rem auto;max-width:520px;text-align:center}
+figure svg{display:block;width:100%;height:auto;color:var(--tinta)}
+figcaption{margin-top:.5rem;color:var(--tinta-2);font-size:.9rem;line-height:1.4}
+.nota{background:var(--papel-2);border:1px solid var(--linea);border-left:4px solid var(--oro);border-radius:var(--radio);padding:1.1rem 1.25rem .15rem;max-width:72ch}
+.guia li{max-width:68ch;margin-bottom:.5rem}
+.guia li figure{max-width:520px}
+.guia sup{line-height:0;font-size:.72em}
+.fuentes{font-size:.92rem;overflow-wrap:anywhere}
+.fuentes li:target{background:var(--papel-2)}
+.fuentes li,.guia sup a{scroll-margin-top:72px}
+.d-l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.d-a{fill:none;stroke:var(--cereza);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.d-g{fill:none;stroke:var(--hoja);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.d-dash{stroke-dasharray:6 5}
+.d-crema{fill:var(--crema);stroke:currentColor;stroke-width:2.2}
+.d-espuma{fill:var(--espuma);stroke:var(--crema);stroke-width:1.5}
+.d-flujo{fill:none;stroke:var(--crema);stroke-width:3;stroke-linecap:round}
+.d-surco{fill:none;stroke:var(--crema);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.d-salsa{fill:none;stroke:var(--crema);stroke-width:6}
+.d-leche{fill:var(--oro);fill-opacity:.28;stroke:none}
+.d-zona{fill:var(--hoja);fill-opacity:.45;stroke:none}
+.d-t{fill:currentColor;font:500 15px var(--f-texto)}
+.d-t2{fill:currentColor;font:400 13px var(--f-texto)}
+/* Six nav links: keep the header on one row on mid-size screens. */
+@media (min-width:860px) and (max-width:1099px){
+  .site-header__in{gap:.5rem}
+  .brand small{display:none}
+  .nav{gap:0;flex-wrap:nowrap}
+  .nav a{padding:.5rem .4rem;font-size:.88rem;white-space:nowrap}
+}

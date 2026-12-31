@@ -15,6 +15,8 @@ PAIRS = [
     ("/", "/en/", "index.html", "en/index.html"),
     ("/experiencia/", "/en/experience/", "experiencia/index.html", "en/experience/index.html"),
     ("/libro/", "/en/book/", "libro/index.html", "en/book/index.html"),
+    ("/arte-latte/", "/en/latte-art/", "arte-latte/index.html", "en/latte-art/index.html"),
+    ("/etching/", "/en/etching/", "etching/index.html", "en/etching/index.html"),
     ("/preguntas/", "/en/faq/", "preguntas/index.html", "en/faq/index.html"),
 ]
 

@@ -9,6 +9,8 @@ Static, bilingual site for Beantage Specialty Coffee Roasters (Bogotá, Colombia
 | `/`, `/en/` | Home |
 | `/experiencia/`, `/en/experience/` | The experience (private cupping and coffee tour) |
 | `/libro/`, `/en/book/` | The gift book and free chapter 1 |
+| `/arte-latte/`, `/en/latte-art/` | Latte art tutorial |
+| `/etching/`, `/en/etching/` | Etching tutorial |
 | `/preguntas/`, `/en/faq/` | FAQ (with FAQPage JSON-LD) |
 | `assets/css/site.css` | Design tokens, header, footer, buttons |
 | `404.html`, `robots.txt`, `llms.txt`, `sitemap.xml`, `CNAME` | Site files |
