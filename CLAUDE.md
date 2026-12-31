@@ -25,7 +25,7 @@ project so that its texts stay audited sentence by sentence.
 - The viewer: never edit boca/ here. Build it in ~/head-sensor
   (`assets/venv/bin/python src/viewer/build.py --no-export`, then
   `python3 src/viewer/tools/verify.py`) and copy it with
-  `assets/venv/bin/python src/viewer/tools/site_copy.py <this repo>/boca`.
+  `assets/venv/bin/python src/viewer/tools/site_copy.py <this repo>/boca --index`.
   The copy tool refuses pending sentences and any folder not named boca.
 - Texts with figures go through an independent reviewer that contrasts each claim with its
   source before publishing (research and reviews live in .claude/investigacion, local).

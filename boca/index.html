@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La boca y los cinco gustos | Beantage</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Visor 3D de la boca, la lengua y el olfato durante un sorbo de café.">
 <link rel="license" href="licencias.txt">
+<link rel="canonical" href="https://beantagecoffee.com/boca/">
+<style>#sitio{display:inline-flex;align-items:center;min-height:1.9rem;color:var(--accent);font-size:.9rem;font-weight:700;text-decoration:none}#sitio:hover,#sitio:focus-visible{text-decoration:underline}@media (max-width:760px),(orientation:portrait){#sitio{grid-area:crumbs;justify-self:end;background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.1rem .5rem;font-size:.82rem}#crumbs{max-width:calc(100% - 6.4rem)}}@media (orientation:landscape) and (max-height:500px){#sitio{min-height:1.6rem;font-size:.82rem;padding:0 .2rem}}</style>
 <link rel="icon" href="data:,">
 <style>:root { --ink: #f2f0ec; --dim: #b9b6b0; --bg: #14161b; --card: rgba(22, 25, 31, 0.90); --solid: #161a21; --line: #3a3f4a; --accent: #ffd479;
   --fs: clamp(14px, 0.55vw + 9px, 21px); }
@@ -220,10 +221,11 @@ body.tour #info { margin-top: 0.5rem; }
 <!-- three.js r188, MIT License, Copyright (c) 2010-2026 three.js authors. GNM Head, Google, Apache License 2.0. -->
 <canvas id="gl" tabindex="0"></canvas>
 <div id="veil"></div>
+<script>addEventListener("DOMContentLoaded",function(){try{var r=new URL(document.referrer);if(r.host===location.host&&r.pathname.indexOf("/en/")===0)document.getElementById("sitio").href="/en/"}catch(e){}})</script>
 <canvas id="sec" role="img"></canvas>
 <div id="app">
   <header>
-    <div class="titles"><h1 id="title"></h1><nav id="crumbs"></nav></div>
+    <div class="titles"><a id="sitio" href="/" aria-label="Volver a la página de Beantage">‹ Beantage</a><h1 id="title"></h1><nav id="crumbs"></nav></div>
     <div class="tools"><span id="head-select"></span><button type="button" id="b-sound"></button><button type="button" id="b-light"></button><button type="button" id="b-help"></button><button type="button" id="b-full"></button></div>
   </header>
   <main id="stage"></main>

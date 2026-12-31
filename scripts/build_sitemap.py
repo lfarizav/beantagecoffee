@@ -20,6 +20,9 @@ PAIRS = [
     ("/preguntas/", "/en/faq/", "preguntas/index.html", "en/faq/index.html"),
 ]
 
+# pages in one language only
+SINGLE = [("/boca/", "boca/index.html")]
+
 
 def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
@@ -49,6 +52,8 @@ def main():
                     f'    <xhtml:link rel="alternate" hreflang="en" href="{BASE}{en}"/>',
                     f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{es}"/>',
                     "  </url>"]
+    for path, f in SINGLE:
+        out += ["  <url>", f"    <loc>{BASE}{path}</loc>", f"    <lastmod>{lastmod(f)}</lastmod>", "  </url>"]
     out.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("sitemap.xml written")
