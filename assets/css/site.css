@@ -175,3 +175,39 @@ figcaption{margin-top:.5rem;color:var(--tinta-2);font-size:.9rem;line-height:1.4
   .nav{gap:0;flex-wrap:nowrap}
   .nav a{padding:.5rem .4rem;font-size:.88rem;white-space:nowrap}
 }
+
+/* Tutorials, visual pass: numbered steps with a figure, rendered stills and loops, canvas players. */
+.pasos{list-style:none;margin:0 0 1.5rem;padding:0;counter-reset:paso}
+.guia li.paso{counter-increment:paso;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem 2rem;align-items:center;max-width:none;margin:0;padding:1.5rem .5rem;border-top:1px dashed var(--linea)}
+.paso__texto{min-width:0;max-width:68ch}
+.paso__texto::before{content:counter(paso);display:block;margin-bottom:.4rem;font:500 2.6rem/1 var(--f-display);color:var(--cereza)}
+.guia li.paso>figure{order:-1;width:100%;max-width:380px;margin:0 auto}
+.guia li.paso>figure[data-cuadro]{max-width:320px}
+.guia li.es-actual{background:color-mix(in srgb,var(--oro) 16%,transparent);border-radius:var(--radio)}
+@media (min-width:760px){
+  .guia li.paso{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+figure canvas{display:block;width:100%;aspect-ratio:1}
+figure.con-lienzo>svg{display:none}
+.d-util{color:#7d828a}
+.d-palillo{color:#a9793f}
+.still img{display:block;width:100%;height:auto;border-radius:var(--radio)}
+.still--dark,:root[data-theme="dark"] .still--light{display:none}
+:root[data-theme="dark"] .still--dark{display:block}
+.vitrina{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start;justify-items:center;margin:1rem 0 1.5rem}
+.vitrina>*{width:100%;max-width:520px;min-width:0}
+.vitrina>figure{margin:0 auto}
+@media (min-width:900px){.vitrina--dos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bucle{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:var(--radio);background:var(--papel-2);object-fit:cover}
+.bucle+.btn{margin-top:.5rem}
+.jugador{display:flex;flex-direction:column;gap:.6rem;background:var(--papel-2);border:1px solid var(--linea);border-radius:var(--radio);padding:.75rem}
+.jugador:empty{display:none}
+.jugador__marco canvas{display:block;width:100%;aspect-ratio:1}
+.jugador__fase{margin:0;min-height:3.2em;font-weight:600;line-height:1.35}
+.jugador__barra{width:100%;min-height:44px;margin:0;accent-color:var(--cereza);cursor:pointer}
+.jugador__botones{display:flex;flex-wrap:wrap;gap:.5rem}
+.jugador__botones .btn{min-height:44px}
+.jugador__botones .btn[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.jugador__gesto{margin:.75rem 0 .35rem}
+.jugador__nota{margin:0;color:var(--tinta-2);font-size:.82rem;line-height:1.4}
+.ilus{font:500 .72rem/1 var(--f-mono);white-space:nowrap}
