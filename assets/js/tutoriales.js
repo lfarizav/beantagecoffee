@@ -438,12 +438,22 @@
     var fig = v.closest('figure'), fuente = v.querySelector('source'), b = document.createElement('button'), quiere = !reducido.matches, claro = v.getAttribute('poster');
     b.type = 'button'; b.className = 'btn btn--sm btn--ghost';
     function rotular() { b.textContent = fig.getAttribute(quiere ? 'data-pausa' : 'data-seguir'); }
-    function cartel() { var o = v.getAttribute('data-poster-dark'); if (o) v.poster = document.documentElement.dataset.theme === 'dark' ? o : claro; }
-    function cargar() { if (!fuente.getAttribute('src')) { fuente.setAttribute('src', fuente.getAttribute('data-src')); v.load(); } if (quiere) v.play().catch(function () {}); }
+    function oscuro() { return document.documentElement.dataset.theme === 'dark'; }
+    function cartel() { var o = v.getAttribute('data-poster-dark'); if (o) v.poster = oscuro() ? o : claro; }
+    function pelicula() { return (oscuro() && fuente.getAttribute('data-src-dark')) || fuente.getAttribute('data-src'); }
+    function cargar() { if (fuente.getAttribute('src') !== pelicula()) { fuente.setAttribute('src', pelicula()); v.load(); } if (quiere) v.play().catch(function () {}); }
+    /* a theme change swaps the film only if one was already loaded, and keeps the moment it was showing */
+    function tema() {
+      cartel();
+      if (!fuente.getAttribute('src') || fuente.getAttribute('src') === pelicula()) return;
+      var t = v.currentTime, corria = !v.paused;
+      fuente.setAttribute('src', pelicula()); v.load();
+      v.addEventListener('loadedmetadata', function () { v.currentTime = t; if (corria && quiere) v.play().catch(function () {}); }, { once: true });
+    }
     if (!quiere) v.removeAttribute('autoplay');
     b.addEventListener('click', function () { quiere = !quiere; rotular(); if (quiere) cargar(); else v.pause(); });
     v.insertAdjacentElement('afterend', b);
-    window.addEventListener('bt-theme-change', cartel); cartel(); rotular();
+    window.addEventListener('bt-theme-change', tema); cartel(); rotular();
     new IntersectionObserver(function (es) {
       if (es[es.length - 1].isIntersecting) { if (quiere) cargar(); } else v.pause();
     }, { rootMargin: '200px' }).observe(v);
