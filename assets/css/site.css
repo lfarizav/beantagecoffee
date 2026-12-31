@@ -168,12 +168,22 @@ figcaption{margin-top:.5rem;color:var(--tinta-2);font-size:.9rem;line-height:1.4
 .d-zona{fill:var(--hoja);fill-opacity:.45;stroke:none}
 .d-t{fill:currentColor;font:500 15px var(--f-texto)}
 .d-t2{fill:currentColor;font:400 13px var(--f-texto)}
-/* Six nav links: keep the header on one row on mid-size screens. */
+/* Seven nav links: keep the header on one row from 860 px up. */
+@media (min-width:860px){
+  .site-header__in{gap:.6rem}
+  .site-header .lang,.site-header .btn{flex:none;white-space:nowrap}
+  .nav{gap:0;flex-wrap:nowrap}
+  .nav a{padding:.5rem .5rem;font-size:.9rem;white-space:nowrap}
+}
 @media (min-width:860px) and (max-width:1099px){
   .site-header__in{gap:.5rem}
   .brand small{display:none}
-  .nav{gap:0;flex-wrap:nowrap}
-  .nav a{padding:.5rem .4rem;font-size:.88rem;white-space:nowrap}
+  .nav a{padding:.5rem .4rem;font-size:.88rem}
+}
+@media (min-width:860px) and (max-width:939px){
+  .site-header__in{gap:.35rem}
+  .nav a{padding:.5rem .3rem;font-size:.82rem}
+  .site-header .btn{padding-left:.75rem;padding-right:.75rem}
 }
 
 /* Tutorials, visual pass: numbered steps with a figure, rendered stills and loops, canvas players. */

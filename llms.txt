@@ -7,6 +7,7 @@
 - [Inicio](https://beantagecoffee.com/): la experiencia, la reserva y tres escenas del libro.
 - [La experiencia](https://beantagecoffee.com/experiencia/): cata privada y recorrido por tres cafeterías en Bogotá, cómo reservar y descuento para grupos.
 - [El libro](https://beantagecoffee.com/libro/): "Café de especialidad: de la semilla a la taza", libro de regalo con capítulo 1 gratis y tres escenas del libro.
+- [La boca y los cinco gustos](https://beantagecoffee.com/boca/): visor 3D de la boca, la lengua y el olfato durante un sorbo de café, en español.
 - [Arte latte](https://beantagecoffee.com/arte-latte/): tutorial para texturizar leche y verter corazón, tulipán y roseta, con diagramas y fuentes.
 - [Etching](https://beantagecoffee.com/etching/): tutorial para dibujar sobre la espuma con punzón y espátula, con diagramas y fuentes.
 - [Preguntas frecuentes](https://beantagecoffee.com/preguntas/): reserva, grupos, idiomas, precio y qué es el café de especialidad.
